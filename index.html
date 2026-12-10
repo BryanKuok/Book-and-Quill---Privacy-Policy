@@ -2,77 +2,262 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Book &amp; Quill Privacy Policy</title>
-<meta name="description" content="Book &amp; Quill collects no personal data. Everything you create stays on your devices and in your own iCloud account.">
+<meta name="description" content="Book &amp; Quill has no accounts, ads or analytics, and no server of its own. What stays on your devices, what leaves them, and where it goes.">
+<meta name="theme-color" content="#84481b" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17100c" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="favicon.png">
 <style>
-:root { color-scheme: light dark; --ink:#1d1d1f; --muted:#6e6e73; --bg:#fbfaf7; --card:#fff; --line:#e5e2dc; --accent:#8a5a2b; }
-@media (prefers-color-scheme: dark) { :root { --ink:#f5f5f7; --muted:#a1a1a6; --bg:#151413; --card:#1f1e1c; --line:#33312e; --accent:#d9a46a; } }
-* { box-sizing: border-box; }
-body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing:antialiased; }
-main { max-width: 680px; margin: 0 auto; padding: 64px 24px 96px; }
-h1 { font-family: "New York", ui-serif, Georgia, serif; font-size: 2.4rem; line-height:1.15; letter-spacing:-0.01em; margin:0 0 6px; }
-h2 { font-family: "New York", ui-serif, Georgia, serif; font-size: 1.4rem; margin: 44px 0 10px; }
-.updated { color:var(--muted); margin:0 0 32px; font-size:0.95rem; }
-p, li { margin: 0 0 14px; }
-ul { padding-left: 1.2em; margin:0 0 14px; }
-a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
-.table { overflow-x:auto; margin: 20px 0; background:var(--card); border:1px solid var(--line); border-radius:14px; }
-table { border-collapse: collapse; width:100%; font-size:0.93rem; line-height:1.45; }
-th, td { text-align:left; vertical-align:top; padding:12px 14px; border-bottom:1px solid var(--line); }
-thead th { color:var(--muted); font-weight:600; font-size:0.8rem; text-transform:uppercase; letter-spacing:0.04em; }
-tbody th { font-weight:600; }
-tbody tr:last-child th, tbody tr:last-child td { border-bottom:0; }
-footer { margin-top:56px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:0.85rem; }
+/* Colours and the dotted quill come from the app's icon. Nothing on this page
+   is loaded from another site: no web fonts, no scripts, no analytics. */
+:root {
+  color-scheme: light dark;
+  --page: #fff;
+  --ink: #2b1a0e;
+  --soft: #705b4b;
+  --link: #8f5121;
+  --rule: #eadfd6;
+  --leader: #c9a58a;
+  --cover: linear-gradient(to top right, #7a4218 15%, #a8622c 60%, #d18447);
+  --on-cover: #fffaf2;
+  --rounded: ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #17100c;
+    --ink: #f6ebe1;
+    --soft: #bda593;
+    --link: #e3a15f;
+    --rule: #3a2b21;
+    --leader: #7d5c42;
+    --cover: linear-gradient(to top right, #1d1410 15%, #2a1d15 60%, #3b291d);
+    --on-cover: #f7c48c;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 4px; border-radius: 4px; }
+h1, h2 { font-family: var(--rounded); text-wrap: balance; margin: 0; }
+p { margin: 0 0 1em; text-wrap: pretty; }
+.wrap { width: min(62rem, 100%); margin-inline: auto; padding-inline: max(1.5rem, env(safe-area-inset-left)) max(1.5rem, env(safe-area-inset-right)); }
+
+/* The cover */
+.cover { background: var(--cover); color: var(--on-cover); overflow: hidden; }
+.cover .wrap { position: relative; min-height: 33rem; display: flex; flex-direction: column; justify-content: flex-end; padding-block: 3rem 3.5rem; }
+.cover h1 { position: relative; font-size: clamp(2.75rem, 7.5vw, 5rem); line-height: 1; font-weight: 700; letter-spacing: -0.02em; max-width: 8.5em; }
+.cover p { position: relative; font-size: 1.1875rem; line-height: 1.5; max-width: 27rem; margin: 1.5rem 0 0; }
+.quill { position: absolute; width: 43rem; right: -5rem; top: -4.5rem; fill: none; stroke: currentColor; stroke-linecap: round; -webkit-mask: radial-gradient(closest-side, #000 60%, transparent); mask: radial-gradient(closest-side, #000 60%, transparent); }
+
+/* Once, as the page opens, the quill fills in from its nib. */
+@media (prefers-reduced-motion: no-preference) {
+  .quill .barb { animation: ink 0.5s ease-out both; animation-delay: calc(0.15s + var(--i) * 0.07s); }
+  @keyframes ink { from { opacity: 0; } }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* The contents page: each line's dots lead to where that thing goes. */
+.contents { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 4.5rem; padding-block: 4rem 1rem; }
+.contents h2 { font-size: 1.5rem; line-height: 1.25; }
+.contents ul { list-style: none; margin: 1rem 0 0; padding: 0; }
+.contents a { display: flex; align-items: baseline; gap: 0.6rem; padding: 0.55rem 0; color: inherit; text-decoration: none; line-height: 1.35; }
+.contents a::before { content: ""; order: 2; flex: 1 1 1.5rem; min-width: 1.5rem; height: 0.3rem; background: radial-gradient(circle, var(--leader) 0.09rem, transparent 0.11rem) center / 0.5rem 0.3rem space no-repeat; }
+.contents .what { order: 1; }
+.contents .where { order: 3; color: var(--soft); text-align: right; }
+.contents a:hover .what, .contents a:hover .where { color: var(--link); }
+.contents a:hover::before { background-image: radial-gradient(circle, var(--link) 0.12rem, transparent 0.14rem); }
+
+/* The policy */
+section { display: grid; grid-template-columns: 15rem minmax(0, 38rem); gap: 0.75rem 4rem; padding-block: 2.75rem; border-top: 1px solid var(--rule); scroll-margin-top: 1rem; }
+.policy { margin-top: 3rem; }
+section h2 { font-size: 1.375rem; line-height: 1.25; }
+section > div > :last-child { margin-bottom: 0; }
+section ul { margin: 0 0 1em; padding-left: 1.15em; }
+section li { margin-bottom: 0.5em; }
+section li::marker { color: var(--leader); }
+footer { color: var(--soft); font-size: 0.9375rem; border-top: 1px solid var(--rule); }
+footer .wrap { padding-block: 2rem 3.5rem; }
+footer p { margin: 0; max-width: 38rem; }
+
+@media (max-width: 56rem) {
+  .cover .wrap { min-height: 37rem; padding-block: 2rem 2.75rem; }
+  .quill { width: 33rem; right: -7rem; top: -4rem; }
+  .contents { grid-template-columns: 1fr; gap: 2.5rem; padding-top: 3rem; }
+  section { grid-template-columns: minmax(0, 38rem); padding-block: 2.25rem; }
+}
+@media (max-width: 30rem) {
+  .cover .wrap { min-height: 36rem; }
+  .quill { width: 26rem; right: -5rem; top: -3.5rem; }
+  .cover p { font-size: 1.0625rem; }
+}
+@media print { .quill { display: none; } .cover { background: none; color: inherit; } .cover .wrap { min-height: 0; } }
 </style>
 </head>
 <body>
+<header class="cover">
+  <div class="wrap">
+    <svg class="quill" viewBox="0 0 1024 1024" aria-hidden="true">
+      <g opacity=".2"><path stroke-width="4" d="M830 1036h0M854 1039h0M863 1024h0M872 1010h0M881 995h0M890 981h0M900 967h0M877 1043h0M886 1029h0M895 1014h0M904 1000h0M913 986h0M923 972h0M932 958h0M942 944h0M952 931h0M962 917h0M972 904h0M983 891h0M994 878h0M1005 865h0M1016 852h0M1027 839h0M1038 827h0M900 1047h0M909 1033h0M918 1019h0M927 1005h0M936 991h0M945 978h0M955 964h0M965 951h0M975 937h0M985 924h0M995 911h0M1005 898h0M1016 885h0M1027 873h0M1038 860h0M1049 848h0M932 1038h0M941 1024h0M950 1010h0M959 997h0M968 983h0M978 970h0M987 957h0M997 944h0M1007 931h0M1017 918h0M1028 906h0M1038 893h0M1049 881h0M955 1043h0M964 1029h0M972 1016h0M982 1003h0M991 990h0M1000 977h0M1010 964h0M1019 951h0M1029 938h0M1039 926h0M978 1048h0M986 1035h0M995 1022h0M1004 1009h0M1013 996h0M1023 983h0M1032 971h0M1042 958h0M1009 1041h0M1018 1028h0M1027 1015h0M1036 1003h0M1045 990h0M1031 1047h0M1040 1034h0M1049 1022h0"/><path stroke-width="5" d="M461 1035h0M486 1034h0M495 1014h0M504 995h0M510 1033h0M519 1014h0M528 995h0M538 976h0M547 957h0M557 938h0M535 1033h0M544 1014h0M553 995h0M562 977h0M572 958h0M582 940h0M592 921h0M602 903h0M612 885h0M623 868h0M559 1033h0M568 1014h0M577 996h0M586 977h0M596 959h0M606 941h0M616 923h0M626 905h0M637 888h0M647 870h0M658 853h0M670 836h0M681 819h0M693 802h0M583 1033h0M592 1015h0M601 997h0M611 979h0M620 961h0M630 943h0M640 925h0M650 908h0M661 891h0M671 873h0M682 856h0M694 839h0M705 823h0M716 806h0M728 789h0M740 773h0M752 757h0M765 741h0M777 725h0M790 709h0M803 694h0M817 678h0M830 663h0M844 648h0M857 633h0M871 619h0M885 604h0M900 590h0M914 576h0M929 562h0M944 548h0M959 535h0M974 521h0M990 508h0M1005 495h0M1021 482h0M1037 470h0M607 1033h0M616 1015h0M625 998h0M635 980h0M644 962h0M654 945h0M664 928h0M674 911h0M685 894h0M695 877h0M706 860h0M717 843h0M729 827h0M740 810h0M752 794h0M764 778h0M776 762h0M788 747h0M801 731h0M814 716h0M827 700h0M840 685h0M853 671h0M867 656h0M880 641h0M894 627h0M908 613h0M922 599h0M937 585h0M951 571h0M966 558h0M981 545h0M996 531h0M1012 519h0M1027 506h0M1043 493h0M632 1034h0M640 1017h0M649 999h0M659 982h0M668 965h0M678 947h0M688 930h0M698 914h0M709 897h0M719 880h0M730 864h0M741 847h0M752 831h0M764 815h0M776 799h0M787 784h0M799 768h0M812 753h0M824 737h0M837 722h0M850 707h0M863 693h0M876 678h0M889 664h0M903 649h0M917 635h0M931 621h0M945 608h0M959 594h0M974 581h0M988 568h0M1003 555h0M1018 542h0M1033 529h0M1049 517h0M656 1035h0M664 1018h0M674 1001h0M683 984h0M692 967h0M702 950h0M712 933h0M722 917h0M732 900h0M743 884h0M754 868h0M765 852h0M776 836h0M787 820h0M799 805h0M811 789h0M823 774h0M835 759h0M847 744h0M860 729h0M873 715h0M886 700h0M899 686h0M912 672h0M926 658h0M939 644h0M953 630h0M967 617h0M981 604h0M996 591h0M1010 578h0M1025 565h0M1040 552h0M680 1037h0M688 1020h0M697 1003h0M707 986h0M716 969h0M726 953h0M736 937h0M746 920h0M756 904h0M767 888h0M777 872h0M788 857h0M799 841h0M811 826h0M822 810h0M834 795h0M846 780h0M858 765h0M870 751h0M883 736h0M896 722h0M908 708h0M921 694h0M935 680h0M948 666h0M962 653h0M975 639h0M989 626h0M1003 613h0M1017 601h0M1032 588h0M1046 575h0M703 1038h0M712 1022h0M721 1005h0M731 989h0M740 972h0M750 956h0M759 940h0M770 924h0M780 908h0M790 893h0M801 877h0M812 862h0M823 846h0M834 831h0M846 816h0M857 801h0M869 787h0M881 772h0M893 758h0M906 744h0M918 730h0M931 716h0M944 702h0M957 688h0M970 675h0M984 662h0M997 649h0M1011 636h0M1025 623h0M1039 611h0M727 1040h0M736 1024h0M745 1008h0M754 991h0M764 975h0M773 960h0M783 944h0M793 928h0M803 913h0M814 897h0M824 882h0M835 867h0M846 852h0M857 837h0M869 822h0M880 808h0M892 794h0M904 779h0M916 765h0M928 751h0M941 738h0M953 724h0M966 710h0M979 697h0M992 684h0M1006 671h0M1019 658h0M1033 646h0M1047 633h0M751 1042h0M760 1026h0M769 1010h0M778 995h0M787 979h0M797 963h0M807 948h0M817 932h0M827 917h0M837 902h0M848 887h0M858 872h0M869 858h0M880 843h0M892 829h0M903 815h0M915 801h0M927 787h0M939 773h0M951 759h0M963 746h0M976 732h0M988 719h0M1001 706h0M1014 693h0M1028 681h0M1041 668h0M775 1045h0M783 1029h0M792 1014h0M801 998h0M811 983h0M820 967h0M830 952h0M840 937h0M850 922h0M860 907h0M871 893h0M881 878h0M892 864h0M903 850h0M914 836h0M926 822h0M937 808h0M949 794h0M961 781h0M973 767h0M985 754h0M998 741h0M1010 728h0M1023 715h0M1036 703h0M798 1048h0M807 1032h0M816 1017h0M825 1002h0M834 987h0M844 972h0M853 957h0M863 942h0M873 927h0M883 913h0M894 898h0M904 884h0M915 870h0M926 856h0M937 842h0M948 829h0M960 815h0M972 802h0M983 789h0M995 776h0M1008 763h0M1020 750h0M1032 737h0M1045 725h0M839 1020h0M848 1006h0M858 991h0M867 976h0M876 962h0M886 947h0M896 933h0M906 919h0M917 904h0M927 891h0M938 877h0M949 863h0M960 850h0M971 836h0M982 823h0M994 810h0M1006 797h0M1017 784h0M1030 772h0M1042 759h0M909 952h0M919 938h0M929 925h0M939 911h0M950 897h0M961 884h0M971 870h0M982 857h0M993 844h0M1005 831h0M1016 818h0M1028 806h0M1039 793h0"/><path stroke-width="6" d="M91 1042h0M100 1017h0M116 1037h0M125 1013h0M134 989h0M141 1033h0M150 1009h0M159 985h0M169 961h0M166 1028h0M175 1005h0M184 981h0M194 958h0M204 935h0M214 912h0M178 1046h0M186 1023h0M195 999h0M205 976h0M214 953h0M224 930h0M235 907h0M245 885h0M198 1040h0M207 1017h0M216 994h0M225 971h0M235 948h0M245 926h0M255 903h0M266 881h0M223 1036h0M232 1014h0M241 991h0M250 968h0M260 946h0M270 923h0M280 901h0M291 879h0M302 857h0M313 835h0M325 814h0M336 792h0M348 771h0M248 1033h0M257 1010h0M266 988h0M275 966h0M285 944h0M295 922h0M306 900h0M316 878h0M327 856h0M338 835h0M350 813h0M361 792h0M373 771h0M386 750h0M1007 116h0M1027 103h0M1048 91h0M273 1030h0M282 1008h0M291 985h0M300 964h0M310 942h0M320 920h0M331 898h0M341 877h0M352 856h0M363 834h0M375 813h0M386 793h0M398 772h0M411 751h0M462 671h0M909 208h0M929 194h0M948 181h0M968 167h0M988 154h0M1008 141h0M1028 128h0M1049 116h0M289 1049h0M298 1027h0M307 1005h0M316 983h0M325 962h0M335 940h0M345 919h0M356 897h0M366 876h0M377 855h0M388 834h0M400 814h0M411 793h0M423 773h0M436 753h0M448 732h0M487 673h0M587 541h0M856 276h0M875 262h0M894 247h0M913 233h0M932 219h0M951 205h0M970 192h0M990 179h0M1010 166h0M1030 153h0M314 1046h0M322 1024h0M331 1003h0M341 981h0M350 960h0M360 939h0M370 918h0M381 897h0M391 876h0M402 855h0M413 835h0M425 814h0M436 794h0M448 774h0M461 754h0M473 734h0M486 715h0M499 695h0M512 676h0M525 657h0M611 546h0M626 528h0M843 316h0M861 301h0M879 286h0M898 272h0M916 258h0M935 244h0M954 230h0M973 217h0M992 204h0M1012 191h0M1032 178h0M338 1043h0M347 1022h0M356 1001h0M365 980h0M375 959h0M385 938h0M395 917h0M405 896h0M416 876h0M427 856h0M438 835h0M450 815h0M461 795h0M473 776h0M485 756h0M498 737h0M511 717h0M523 698h0M537 679h0M550 660h0M564 642h0M651 534h0M813 370h0M830 355h0M848 340h0M866 325h0M884 311h0M902 296h0M920 282h0M939 268h0M957 255h0M976 241h0M995 228h0M1014 216h0M1034 203h0M363 1041h0M372 1020h0M381 999h0M390 978h0M400 958h0M410 937h0M420 917h0M430 896h0M441 876h0M452 856h0M463 836h0M474 816h0M486 797h0M498 777h0M510 758h0M523 739h0M535 720h0M548 701h0M561 683h0M575 664h0M588 646h0M602 628h0M675 540h0M690 523h0M721 489h0M786 425h0M802 409h0M819 394h0M836 379h0M853 364h0M871 349h0M889 335h0M906 321h0M924 307h0M943 293h0M961 279h0M979 266h0M998 253h0M1017 240h0M1036 228h0M388 1039h0M397 1018h0M406 998h0M415 977h0M425 957h0M434 936h0M445 916h0M455 896h0M466 877h0M477 857h0M488 837h0M499 818h0M511 799h0M523 779h0M535 760h0M547 742h0M560 723h0M573 705h0M586 686h0M599 668h0M613 650h0M626 632h0M640 615h0M655 597h0M669 580h0M684 563h0M699 546h0M714 529h0M729 513h0M745 496h0M760 480h0M776 464h0M793 449h0M809 433h0M826 418h0M842 403h0M859 388h0M876 374h0M894 359h0M911 345h0M929 331h0M947 317h0M965 304h0M983 291h0M1001 278h0M1020 265h0M1039 252h0M412 1037h0M421 1017h0M430 996h0M440 976h0M449 956h0M459 936h0M469 917h0M480 897h0M490 877h0M501 858h0M512 839h0M524 820h0M535 801h0M547 782h0M559 763h0M572 745h0M584 726h0M597 708h0M610 690h0M623 672h0M637 655h0M651 637h0M665 620h0M679 603h0M693 586h0M708 569h0M723 552h0M738 536h0M753 520h0M768 504h0M784 488h0M800 472h0M816 457h0M832 442h0M849 427h0M865 412h0M882 398h0M899 383h0M916 369h0M934 355h0M951 342h0M969 328h0M987 315h0M1005 302h0M1023 289h0M1041 277h0M437 1036h0M446 1016h0M455 996h0M464 976h0M474 956h0M484 936h0M494 917h0M504 898h0M515 878h0M526 859h0M537 840h0M548 822h0M560 803h0M572 784h0M584 766h0M596 748h0M609 730h0M621 712h0M634 694h0M648 677h0M661 659h0M675 642h0M689 625h0M703 608h0M717 592h0M732 575h0M746 559h0M761 543h0M776 527h0M792 511h0M807 496h0M823 481h0M839 465h0M855 451h0M871 436h0M888 421h0M905 407h0M922 393h0M939 379h0M956 366h0M973 352h0M991 339h0M1009 326h0M1027 314h0M1045 301h0M470 1015h0M479 995h0M489 976h0M498 956h0M508 937h0M518 918h0M529 899h0M539 880h0M550 861h0M561 842h0M573 824h0M584 806h0M596 787h0M608 769h0M620 751h0M633 734h0M646 716h0M658 699h0M672 682h0M685 665h0M699 648h0M712 631h0M726 614h0M741 598h0M755 582h0M770 566h0M785 550h0M800 535h0M815 519h0M830 504h0M846 489h0M862 474h0M878 460h0M894 445h0M911 431h0M927 417h0M944 403h0M961 390h0M978 376h0M995 363h0M1013 351h0M1030 338h0M1048 325h0M513 976h0M523 956h0M533 937h0M543 919h0M553 900h0M564 881h0M575 863h0M586 845h0M597 826h0M609 808h0M620 791h0M632 773h0M645 755h0M657 738h0M670 721h0M683 704h0M696 687h0M709 670h0M722 653h0M736 637h0M750 621h0M764 605h0M779 589h0M793 573h0M808 558h0M823 542h0M838 527h0M853 512h0M869 498h0M885 483h0M901 469h0M917 455h0M933 441h0M949 427h0M966 414h0M983 400h0M1000 387h0M1017 375h0M1034 362h0M567 920h0M578 902h0M588 883h0M599 865h0M610 847h0M621 829h0M633 812h0M645 794h0M656 777h0M669 759h0M681 742h0M694 725h0M706 709h0M719 692h0M733 675h0M746 659h0M760 643h0M774 627h0M788 611h0M802 596h0M817 581h0M831 565h0M846 550h0M861 536h0M876 521h0M892 507h0M907 492h0M923 478h0M939 465h0M955 451h0M972 438h0M988 424h0M1005 411h0M1022 399h0M1039 386h0M634 850h0M645 832h0M657 815h0M669 798h0M680 781h0M693 764h0M705 747h0M717 730h0M730 714h0M743 697h0M756 681h0M770 665h0M783 650h0M797 634h0M811 619h0M825 603h0M840 588h0M854 573h0M869 559h0M884 544h0M899 530h0M914 516h0M930 502h0M946 488h0M961 475h0M977 461h0M994 448h0M1010 435h0M1026 423h0M1043 410h0M704 785h0M716 768h0M729 752h0M741 735h0M754 719h0M767 703h0M780 687h0M793 672h0M807 656h0M820 641h0M834 626h0M848 611h0M863 596h0M877 582h0M892 567h0M907 553h0M922 539h0M937 525h0M952 511h0M968 498h0M983 485h0M999 472h0M1015 459h0M1032 446h0M1048 434h0"/><path stroke-width="7" d="M-15 778h0M-3 752h0M-24 852h0M-13 826h0M-1 800h0M11 774h0M23 748h0M36 723h0M49 698h0M-20 899h0M-9 873h0M2 847h0M13 822h0M25 796h0M37 771h0M49 746h0M62 720h0M75 696h0M88 671h0M102 646h0M-24 972h0M-14 946h0M-4 920h0M6 894h0M17 869h0M28 843h0M39 818h0M51 793h0M63 768h0M75 743h0M88 718h0M101 694h0M114 669h0M128 645h0M141 621h0M156 597h0M-17 1018h0M-8 992h0M1 967h0M11 941h0M21 915h0M32 890h0M42 865h0M53 840h0M65 815h0M77 790h0M89 765h0M101 741h0M114 716h0M127 692h0M140 668h0M154 644h0M167 620h0M182 597h0M196 573h0M211 550h0M226 527h0M241 505h0M-1 1038h0M8 1013h0M17 987h0M27 962h0M36 936h0M47 911h0M57 886h0M68 861h0M79 836h0M91 812h0M102 787h0M114 763h0M127 738h0M139 714h0M152 691h0M166 667h0M179 643h0M193 620h0M208 597h0M222 574h0M237 551h0M252 528h0M267 506h0M283 484h0M299 462h0M315 440h0M332 418h0M349 397h0M695 52h0M716 35h0M738 19h0M760 3h0M782 -13h0M24 1033h0M33 1007h0M42 982h0M52 957h0M62 932h0M72 907h0M83 882h0M94 858h0M105 833h0M116 809h0M128 785h0M140 761h0M153 737h0M165 713h0M178 689h0M192 666h0M205 643h0M219 620h0M233 597h0M248 574h0M263 552h0M278 530h0M293 507h0M309 486h0M325 464h0M341 442h0M357 421h0M374 400h0M391 379h0M408 359h0M426 338h0M444 318h0M462 298h0M480 278h0M499 259h0M518 240h0M537 221h0M556 202h0M576 183h0M595 165h0M615 147h0M636 129h0M656 112h0M677 95h0M698 78h0M719 61h0M740 45h0M762 29h0M783 13h0M805 -3h0M828 -18h0M49 1027h0M58 1002h0M68 977h0M77 952h0M87 928h0M98 903h0M108 879h0M119 854h0M130 830h0M142 806h0M154 782h0M166 759h0M178 735h0M191 712h0M204 689h0M217 666h0M231 643h0M245 620h0M259 597h0M274 575h0M288 553h0M303 531h0M319 509h0M334 488h0M350 466h0M367 445h0M383 424h0M400 403h0M581 209h0M600 190h0M620 172h0M640 155h0M660 137h0M680 120h0M701 103h0M722 87h0M743 70h0M764 54h0M785 38h0M807 23h0M829 8h0M851 -7h0M873 -22h0M66 1047h0M75 1022h0M84 997h0M93 973h0M103 948h0M113 924h0M123 900h0M134 876h0M145 852h0M156 828h0M167 804h0M179 781h0M191 757h0M204 734h0M217 711h0M230 688h0M243 665h0M257 643h0M271 620h0M285 598h0M299 576h0M314 554h0M376 469h0M392 448h0M664 163h0M684 146h0M705 129h0M725 112h0M746 96h0M767 80h0M788 64h0M809 49h0M831 33h0M852 18h0M874 4h0M896 -11h0M919 -25h0M109 993h0M118 969h0M128 945h0M138 920h0M148 897h0M159 873h0M170 849h0M181 826h0M193 802h0M205 779h0M217 756h0M229 733h0M242 710h0M255 688h0M269 665h0M282 643h0M296 621h0M385 493h0M689 171h0M729 138h0M749 121h0M770 105h0M790 90h0M811 74h0M833 59h0M854 44h0M875 29h0M897 15h0M919 1h0M941 -13h0M144 965h0M153 941h0M163 917h0M174 894h0M185 870h0M196 847h0M207 824h0M218 801h0M230 778h0M243 755h0M255 733h0M268 710h0M281 688h0M395 516h0M753 147h0M773 131h0M793 115h0M814 99h0M835 84h0M856 69h0M877 55h0M898 40h0M920 26h0M942 12h0M964 -1h0M986 -14h0M179 938h0M189 914h0M199 891h0M210 868h0M221 845h0M232 822h0M244 799h0M256 777h0M268 754h0M280 732h0M293 710h0M776 156h0M796 140h0M817 125h0M837 110h0M858 95h0M879 80h0M900 66h0M921 52h0M943 38h0M964 24h0M986 11h0M1008 -2h0M1030 -14h0M224 889h0M235 866h0M820 150h0M840 135h0M860 120h0M881 105h0M902 91h0M923 77h0M944 63h0M965 50h0M987 37h0M1008 24h0M1030 11h0M820 171h0M840 156h0M860 141h0M881 127h0M901 112h0M922 98h0M943 84h0M964 71h0M985 58h0M1006 45h0M1028 32h0M840 177h0M860 162h0M880 148h0M901 133h0M921 119h0M941 105h0M962 92h0M983 79h0M1004 66h0M1026 53h0M1047 40h0M361 750h0M844 202h0M863 187h0M883 173h0M903 158h0M923 144h0M943 131h0M964 117h0M984 104h0M1005 91h0M1026 78h0M1047 66h0M848 227h0M867 212h0M886 198h0M906 183h0M926 169h0M946 156h0M966 142h0M986 129h0M562 536h0M833 267h0M871 237h0M890 222h0"/><path stroke-width="8" d="M-10 407h0M6 381h0M24 355h0M-17 457h0M-0 431h0M16 406h0M33 380h0M51 355h0M68 330h0M86 305h0M104 281h0M123 257h0M142 232h0M-22 508h0M-6 482h0M10 456h0M26 431h0M43 405h0M60 380h0M77 355h0M95 331h0M113 306h0M131 282h0M150 258h0M169 234h0M188 211h0M207 188h0M227 165h0M247 142h0M267 120h0M288 97h0M309 75h0M330 54h0M352 32h0M373 11h0M395 -10h0M-10 532h0M5 506h0M21 481h0M37 455h0M53 430h0M70 405h0M87 380h0M104 356h0M122 331h0M140 307h0M158 283h0M176 260h0M195 237h0M214 213h0M234 190h0M253 168h0M273 145h0M294 123h0M314 102h0M335 80h0M356 59h0M378 38h0M399 17h0M421 -4h0M444 -24h0M-14 582h0M1 556h0M16 530h0M32 505h0M47 480h0M63 455h0M80 430h0M96 405h0M113 381h0M131 356h0M148 332h0M166 309h0M184 285h0M203 262h0M222 239h0M241 216h0M260 194h0M280 171h0M300 149h0M320 127h0M341 106h0M361 85h0M382 64h0M404 43h0M425 23h0M447 2h0M469 -17h0M-16 631h0M-2 605h0M13 580h0M28 554h0M43 529h0M58 504h0M74 479h0M90 454h0M106 430h0M123 405h0M140 381h0M157 357h0M175 334h0M193 310h0M211 287h0M229 264h0M248 242h0M267 219h0M286 197h0M306 175h0M326 153h0M346 132h0M367 111h0M387 90h0M408 69h0M430 49h0M451 29h0M473 9h0M495 -11h0M-17 680h0M-3 655h0M11 629h0M25 603h0M39 578h0M54 553h0M69 528h0M85 503h0M100 478h0M116 454h0M133 430h0M149 406h0M166 382h0M184 359h0M201 335h0M219 312h0M237 290h0M256 267h0M274 245h0M293 223h0M313 201h0M332 179h0M352 158h0M372 137h0M393 116h0M413 95h0M434 75h0M455 55h0M477 35h0M499 15h0M520 -4h0M543 -23h0M-16 729h0M-4 703h0M10 678h0M23 652h0M37 627h0M51 601h0M66 576h0M80 552h0M95 527h0M111 503h0M127 478h0M143 454h0M159 431h0M176 407h0M193 384h0M210 360h0M227 337h0M245 315h0M263 292h0M282 270h0M300 248h0M319 226h0M339 205h0M358 183h0M378 162h0M398 141h0M418 121h0M439 101h0M460 81h0M481 61h0M502 42h0M524 22h0M546 4h0M568 -15h0M10 726h0M23 700h0M36 675h0M49 650h0M63 625h0M77 600h0M92 575h0M107 551h0M122 527h0M137 502h0M153 479h0M169 455h0M185 431h0M202 408h0M219 385h0M236 362h0M254 340h0M271 317h0M289 295h0M308 273h0M326 251h0M345 230h0M365 209h0M384 188h0M404 167h0M424 147h0M444 126h0M465 107h0M485 87h0M506 68h0M528 48h0M549 30h0M571 11h0M593 -7h0M62 673h0M75 648h0M89 623h0M104 599h0M118 574h0M133 550h0M148 526h0M163 503h0M179 479h0M195 456h0M211 432h0M228 410h0M245 387h0M262 364h0M280 342h0M297 320h0M315 298h0M334 277h0M352 255h0M371 234h0M390 213h0M410 193h0M430 172h0M449 152h0M470 132h0M490 113h0M511 93h0M532 74h0M553 55h0M574 37h0M596 19h0M618 1h0M640 -17h0M115 622h0M130 598h0M144 574h0M159 550h0M174 526h0M189 503h0M205 480h0M221 457h0M238 434h0M254 411h0M271 389h0M288 367h0M306 345h0M323 323h0M341 302h0M360 280h0M378 259h0M397 239h0M416 218h0M435 198h0M455 178h0M475 158h0M495 138h0M515 119h0M536 100h0M557 81h0M578 63h0M599 45h0M621 27h0M643 9h0M665 -8h0M170 573h0M185 550h0M200 527h0M216 504h0M231 481h0M247 458h0M264 436h0M280 413h0M297 391h0M314 369h0M331 348h0M349 326h0M367 305h0M385 284h0M404 264h0M423 243h0M442 223h0M461 203h0M481 183h0M500 164h0M520 145h0M541 126h0M561 107h0M582 89h0M603 70h0M624 53h0M646 35h0M667 18h0M689 1h0M711 -16h0M257 482h0M273 460h0M289 438h0M306 416h0M323 394h0M340 372h0M357 351h0M375 330h0M393 309h0M411 289h0M429 268h0M448 248h0M467 228h0M486 209h0M506 189h0M526 170h0M545 151h0M566 133h0M586 114h0M607 96h0M628 78h0M649 61h0M670 43h0M692 26h0M714 10h0M736 -7h0M758 -23h0M366 376h0M383 355h0M401 334h0M418 313h0M437 293h0M455 273h0M474 253h0M492 234h0M512 214h0M531 195h0M551 177h0M570 158h0M591 140h0M611 122h0M632 104h0M652 86h0M673 69h0"/><path stroke-width="9" d="M-16 43h0M6 17h0M28 -9h0M-9 70h0M12 44h0M34 18h0M56 -7h0M-23 122h0M-3 96h0M18 71h0M40 45h0M61 20h0M83 -5h0M-16 149h0M4 123h0M25 97h0M46 72h0M67 47h0M89 22h0M110 -2h0M-9 175h0M11 149h0M32 124h0M52 99h0M73 74h0M94 49h0M116 25h0M138 1h0M160 -23h0M-20 227h0M-1 201h0M19 176h0M39 150h0M59 125h0M79 100h0M100 76h0M122 51h0M143 27h0M165 4h0M187 -20h0M-12 253h0M7 227h0M26 202h0M46 177h0M66 152h0M86 127h0M107 102h0M127 78h0M149 54h0M170 30h0M192 7h0M214 -16h0M-22 305h0M-3 279h0M15 253h0M34 228h0M53 203h0M73 178h0M93 153h0M113 129h0M134 104h0M155 81h0M176 57h0M197 34h0M219 10h0M241 -12h0M-12 330h0M5 305h0M24 279h0M42 254h0M61 229h0M81 204h0M100 179h0M120 155h0M140 131h0M161 107h0M181 83h0M203 60h0M224 37h0M246 14h0M268 -8h0M-20 382h0M-3 356h0M14 330h0M32 305h0M51 279h0M69 254h0M88 230h0M107 205h0M127 181h0M147 157h0M167 133h0M187 110h0M208 86h0M229 63h0M251 41h0M272 18h0M294 -4h0M41 330h0M59 305h0M78 280h0M96 255h0M115 231h0M134 207h0M154 183h0M174 159h0M194 136h0M214 113h0M235 90h0M256 67h0M277 45h0M299 23h0M321 1h0M343 -21h0M161 209h0M181 185h0M200 162h0M220 139h0M241 116h0M262 93h0M283 71h0M304 49h0M325 27h0M347 6h0M369 -15h0"/><path stroke-width="10" d="M-22 16h0M0 -10h0"/></g>
+      <g class="barb" style="--i:0"><path stroke-width="8" opacity="0.2" d="M247 842h0M258 820h0M277 858h0M288 836h0"/><path stroke-width="9" opacity="0.4" d="M299 814h0"/><path stroke-width="12" opacity="0.4" d="M256 862h0"/><path stroke-width="16" opacity="0.8" d="M267 840h0"/><path stroke-width="18" opacity="0.8" d="M278 817h0"/></g>
+      <g class="barb" style="--i:1"><path stroke-width="9" opacity="0.4" d="M270 798h0"/><path stroke-width="10" opacity="0.4" d="M282 775h0M311 792h0"/><path stroke-width="11" opacity="0.4" d="M294 753h0M323 771h0"/><path stroke-width="20" d="M290 795h0"/><path stroke-width="22" d="M302 773h0M314 751h0"/></g>
+      <g class="barb" style="--i:2"><path stroke-width="9" opacity="0.4" d="M398 729h0"/><path stroke-width="10" opacity="0.4" d="M308 685h0M373 729h0"/><path stroke-width="11" opacity="0.4" d="M335 749h0"/><path stroke-width="12" opacity="0.4" d="M306 732h0M319 710h0M348 728h0"/><path stroke-width="20" d="M332 689h0"/><path stroke-width="21" d="M360 707h0"/><path stroke-width="22" d="M327 730h0M340 708h0"/></g>
+      <g class="barb" style="--i:3"><path stroke-width="7" opacity="0.2" d="M465 707h0"/><path stroke-width="8" opacity="0.2" d="M310 600h0M301 655h0"/><path stroke-width="8" opacity="0.4" d="M426 727h0"/><path stroke-width="9" opacity="0.4" d="M380 645h0"/><path stroke-width="11" opacity="0.4" d="M366 666h0"/><path stroke-width="12" opacity="0.6" d="M437 710h0"/><path stroke-width="13" opacity="0.6" d="M313 635h0M448 693h0"/><path stroke-width="16" opacity="0.8" d="M325 617h0"/><path stroke-width="17" opacity="0.8" d="M353 687h0M410 710h0"/><path stroke-width="18" opacity="0.8" d="M321 664h0"/><path stroke-width="19" d="M385 709h0M422 691h0"/><path stroke-width="20" d="M334 644h0"/><path stroke-width="21" d="M347 623h0M398 689h0"/><path stroke-width="22" d="M345 667h0"/><path stroke-width="23" d="M358 646h0M373 686h0M388 664h0"/></g>
+      <g class="barb" style="--i:4"><path stroke-width="8" opacity="0.4" d="M474 693h0"/><path stroke-width="9" opacity="0.4" d="M319 586h0M394 624h0M408 604h0"/><path stroke-width="12" opacity="0.6" d="M330 570h0"/><path stroke-width="14" opacity="0.6" d="M342 553h0"/><path stroke-width="15" opacity="0.8" d="M475 652h0"/><path stroke-width="18" d="M338 598h0"/><path stroke-width="19" d="M351 579h0M445 658h0"/><path stroke-width="20" d="M364 559h0"/><path stroke-width="21" d="M361 603h0M456 641h0"/><path stroke-width="22" d="M375 583h0M415 662h0"/><path stroke-width="23" d="M372 625h0M386 605h0M428 643h0M441 624h0"/><path stroke-width="24" d="M401 584h0M401 643h0M415 623h0M429 603h0"/></g>
+      <g class="barb" style="--i:5"><path stroke-width="8" opacity="0.2" d="M336 524h0"/><path stroke-width="8" opacity="0.4" d="M546 629h0"/><path stroke-width="9" opacity="0.4" d="M422 583h0M437 563h0M452 543h0M507 645h0"/><path stroke-width="10" opacity="0.4" d="M347 508h0M360 490h0"/><path stroke-width="13" opacity="0.6" d="M515 634h0M554 618h0"/><path stroke-width="15" opacity="0.8" d="M355 534h0"/><path stroke-width="16" opacity="0.8" d="M368 516h0"/><path stroke-width="18" d="M525 621h0"/><path stroke-width="19" d="M485 638h0"/><path stroke-width="20" d="M378 540h0M496 623h0M536 606h0"/><path stroke-width="22" d="M389 562h0M411 532h0M468 624h0M508 606h0"/><path stroke-width="23" d="M455 605h0M481 606h0M495 587h0"/><path stroke-width="24" d="M417 561h0M431 541h0M443 583h0M458 563h0M469 585h0M483 566h0"/></g>
+      <g class="barb" style="--i:6"><path stroke-width="7" opacity="0.2" d="M622 602h0"/><path stroke-width="8" opacity="0.4" d="M584 615h0"/><path stroke-width="9" opacity="0.4" d="M467 523h0M482 503h0"/><path stroke-width="11" opacity="0.4" d="M409 427h0"/><path stroke-width="12" opacity="0.6" d="M593 604h0"/><path stroke-width="14" opacity="0.8" d="M603 591h0"/><path stroke-width="17" opacity="0.8" d="M407 465h0"/><path stroke-width="17" d="M564 605h0"/><path stroke-width="18" d="M419 449h0M575 591h0M587 576h0"/><path stroke-width="20" d="M408 500h0M548 590h0M574 557h0"/><path stroke-width="21" d="M421 483h0M560 574h0"/><path stroke-width="22" d="M435 464h0M521 589h0M534 572h0M548 554h0"/><path stroke-width="23" d="M425 513h0M440 494h0M516 523h0M508 569h0M523 551h0"/><path stroke-width="24" d="M455 475h0M447 522h0M462 502h0M478 482h0M473 543h0M489 523h0M504 503h0M498 547h0"/></g>
+      <g class="barb" style="--i:7"><path stroke-width="8" opacity="0.2" d="M422 376h0"/><path stroke-width="8" opacity="0.4" d="M654 564h0"/><path stroke-width="9" opacity="0.4" d="M498 484h0M514 465h0M530 445h0M631 591h0M642 578h0"/><path stroke-width="10" opacity="0.4" d="M434 363h0"/><path stroke-width="13" opacity="0.6" d="M420 414h0"/><path stroke-width="14" opacity="0.8" d="M627 562h0"/><path stroke-width="15" opacity="0.8" d="M432 398h0M614 577h0"/><path stroke-width="17" opacity="0.8" d="M447 381h0"/><path stroke-width="18" d="M600 560h0"/><path stroke-width="20" d="M433 432h0M448 414h0M464 395h0M607 517h0"/><path stroke-width="22" d="M451 445h0M467 426h0M483 407h0M576 520h0M590 503h0"/><path stroke-width="23" d="M546 522h0M560 504h0M575 487h0"/><path stroke-width="24" d="M471 455h0M487 436h0M504 416h0M493 463h0M510 443h0M520 484h0M535 465h0M531 505h0M547 486h0M563 468h0"/></g>
+      <g class="barb" style="--i:8"><path stroke-width="9" opacity="0.4" d="M547 427h0M563 408h0"/><path stroke-width="11" opacity="0.4" d="M448 346h0M481 310h0"/><path stroke-width="12" opacity="0.6" d="M464 328h0M673 509h0"/><path stroke-width="17" opacity="0.8" d="M480 344h0M497 325h0"/><path stroke-width="17" d="M640 513h0M653 498h0M666 483h0"/><path stroke-width="18" opacity="0.8" d="M463 363h0"/><path stroke-width="19" d="M621 501h0"/><path stroke-width="20" d="M480 376h0M497 357h0M515 338h0M635 485h0M650 469h0"/><path stroke-width="22" d="M500 388h0M517 369h0M605 486h0M620 469h0M635 452h0"/><path stroke-width="23" d="M520 397h0M537 378h0M591 469h0M606 451h0"/><path stroke-width="24" d="M526 424h0M543 405h0M560 387h0M552 447h0M568 428h0M585 410h0M579 449h0M595 431h0"/></g>
+      <g class="barb" style="--i:9"><path stroke-width="7" opacity="0.2" d="M707 504h0"/><path stroke-width="9" opacity="0.4" d="M580 390h0M597 371h0M615 353h0"/><path stroke-width="10" opacity="0.4" d="M516 272h0"/><path stroke-width="11" opacity="0.4" d="M498 291h0"/><path stroke-width="11" opacity="0.6" d="M685 495h0"/><path stroke-width="12" opacity="0.6" d="M698 481h0"/><path stroke-width="13" opacity="0.6" d="M712 467h0"/><path stroke-width="15" opacity="0.6" d="M533 287h0"/><path stroke-width="16" opacity="0.8" d="M514 306h0"/><path stroke-width="18" d="M681 468h0"/><path stroke-width="19" d="M551 300h0M696 452h0"/><path stroke-width="20" d="M532 319h0"/><path stroke-width="21" d="M552 331h0M570 312h0M665 453h0M681 436h0"/><path stroke-width="22" d="M534 350h0M590 323h0M651 435h0M667 418h0"/><path stroke-width="23" d="M555 360h0M572 341h0M623 434h0M639 416h0M656 399h0"/><path stroke-width="24" d="M577 368h0M594 350h0M602 392h0M619 374h0M611 413h0M628 396h0M645 378h0"/></g>
+      <g class="barb" style="--i:10"><path stroke-width="7" opacity="0.2" d="M745 465h0M774 436h0"/><path stroke-width="8" opacity="0.2" d="M554 234h0M759 451h0"/><path stroke-width="9" opacity="0.2" d="M535 253h0"/><path stroke-width="9" opacity="0.4" d="M632 336h0M650 318h0"/><path stroke-width="11" opacity="0.4" d="M592 229h0"/><path stroke-width="12" opacity="0.4" d="M571 248h0"/><path stroke-width="12" opacity="0.6" d="M758 421h0"/><path stroke-width="13" opacity="0.6" d="M552 268h0M727 452h0M742 437h0"/><path stroke-width="16" opacity="0.8" d="M744 404h0"/><path stroke-width="17" opacity="0.8" d="M589 262h0"/><path stroke-width="18" opacity="0.8" d="M569 281h0"/><path stroke-width="18" d="M727 420h0"/><path stroke-width="19" d="M711 436h0"/><path stroke-width="20" d="M607 275h0M697 420h0M714 403h0M731 386h0"/><path stroke-width="21" d="M588 293h0M701 384h0M719 367h0"/><path stroke-width="22" d="M609 304h0M627 286h0M684 401h0"/><path stroke-width="23" d="M612 332h0M630 314h0M648 296h0M673 381h0M690 364h0"/><path stroke-width="24" d="M636 356h0M654 338h0M671 321h0M663 361h0M680 343h0"/></g>
+      <g class="barb" style="--i:11"><path stroke-width="8" opacity="0.2" d="M635 189h0"/><path stroke-width="8" opacity="0.4" d="M793 389h0"/><path stroke-width="9" opacity="0.4" d="M613 209h0M668 301h0M686 284h0M705 267h0"/><path stroke-width="10" opacity="0.4" d="M775 405h0"/><path stroke-width="11" opacity="0.4" d="M652 203h0"/><path stroke-width="12" opacity="0.6" d="M779 371h0"/><path stroke-width="13" opacity="0.6" d="M630 223h0"/><path stroke-width="14" opacity="0.6" d="M761 388h0"/><path stroke-width="15" opacity="0.6" d="M609 243h0"/><path stroke-width="16" opacity="0.8" d="M668 218h0M767 352h0"/><path stroke-width="18" opacity="0.8" d="M647 237h0"/><path stroke-width="18" d="M749 369h0"/><path stroke-width="19" d="M756 333h0"/><path stroke-width="20" d="M627 256h0M737 350h0"/><path stroke-width="21" d="M646 268h0M666 250h0M726 330h0M745 313h0"/><path stroke-width="22" d="M667 279h0M686 262h0M735 292h0M708 347h0"/><path stroke-width="23" d="M708 287h0M698 326h0M717 309h0"/><path stroke-width="24" d="M690 304h0"/></g>
+      <g class="barb" style="--i:12"><path stroke-width="7" opacity="0.2" d="M819 336h0"/><path stroke-width="8" opacity="0.2" d="M700 161h0"/><path stroke-width="9" opacity="0.4" d="M675 183h0M799 354h0"/><path stroke-width="10" opacity="0.4" d="M724 250h0M808 317h0"/><path stroke-width="11" opacity="0.4" d="M711 180h0"/><path stroke-width="12" opacity="0.6" d="M743 234h0"/><path stroke-width="13" opacity="0.6" d="M787 335h0"/><path stroke-width="14" opacity="0.6" d="M691 198h0M797 297h0"/><path stroke-width="15" opacity="0.6" d="M725 198h0"/><path stroke-width="17" opacity="0.8" d="M786 277h0M776 315h0"/><path stroke-width="18" opacity="0.8" d="M705 215h0"/><path stroke-width="19" opacity="0.8" d="M742 212h0"/><path stroke-width="20" d="M686 232h0M723 228h0M775 257h0M765 295h0"/><path stroke-width="21" d="M704 245h0M765 238h0M755 275h0"/><path stroke-width="22" d="M727 270h0M746 254h0"/></g>
+      <g class="barb" style="--i:13"><path stroke-width="7" opacity="0.2" d="M846 257h0"/><path stroke-width="8" opacity="0.2" d="M832 211h0M830 298h0"/><path stroke-width="9" opacity="0.4" d="M731 164h0M764 166h0M801 164h0M822 191h0"/><path stroke-width="10" opacity="0.4" d="M829 242h0M820 278h0"/><path stroke-width="12" opacity="0.6" d="M744 182h0M813 226h0"/><path stroke-width="13" opacity="0.6" d="M781 180h0M809 258h0"/><path stroke-width="14" opacity="0.6" d="M803 206h0"/><path stroke-width="15" opacity="0.6" d="M762 218h0M800 186h0"/><path stroke-width="16" opacity="0.8" d="M762 196h0M795 241h0"/><path stroke-width="17" opacity="0.8" d="M781 202h0"/><path stroke-width="19" opacity="0.8" d="M784 222h0"/></g>
+    </svg>
+    <h1>Book &amp; Quill Privacy Policy</h1>
+    <p>The app has no accounts, no ads, no analytics and no server of its own. Your notes stay on your devices and in your iCloud. Titles are sent out to find covers and details.</p>
+  </div>
+</header>
+
 <main>
-<h1>Book &amp; Quill Privacy Policy</h1>
-<p class="updated">Last updated Nov 1, 2026</p>
-<h2>Summary</h2>
-<p>Book &amp; Quill collects no personal data. There are no accounts, no analytics, no ads and no Book &amp; Quill server. Everything you create stays on your devices and in your own iCloud account.</p>
-<div class="table"><table><thead><tr><th scope="col">What</th><th scope="col">Where it goes</th><th scope="col">Who can see it</th></tr></thead><tbody><tr><th scope="row">Lists, entries, notes, covers you add</th><td>Your devices and your private iCloud database</td><td>Only you</td></tr><tr><th scope="row">Google Books API key</th><td>Your iCloud Keychain, or this device only</td><td>Only you</td></tr><tr><th scope="row">Cover search words</th><td>Straight from your device to Google</td><td>Google</td></tr><tr><th scope="row">Museum art searches</th><td>Straight from your device to the museum</td><td>The Art Institute of Chicago, The Met</td></tr><tr><th scope="row">Apple Intelligence requests</th><td>Processed on your device</td><td>No one</td></tr></tbody></table></div>
-<p>The developer of Book &amp; Quill never receives any of this information.</p>
-<h2>Your library and iCloud</h2>
-<p>Your reading lists, entries, notes, templates, banners and the covers you add yourself are stored on your device. If iCloud is on, they sync through your own private iCloud database using Apple&#x27;s CloudKit.</p>
-<p>That database belongs to your Apple Account. The developer cannot read it. Apple&#x27;s handling of iCloud data is covered by <a href="https://www.apple.com/legal/privacy/">Apple&#x27;s Privacy Policy</a>.</p>
-<p>Deleting an entry or list removes it from all your synced devices. Deleting the app removes the copy on that device; your iCloud copy stays until you delete it in Settings &gt; [your name] &gt; iCloud.</p>
-<h2>Google Books cover search</h2>
-<p>Cover search is optional and off until you add your own Google Books API key. The key belongs to your Google Cloud project, not to Book &amp; Quill.</p>
-<ul>
-<li><strong>Your key</strong> is kept in your iCloud Keychain so it works on all your devices. If iCloud Keychain is unavailable, it stays on that device only.</li>
-<li><strong>What is sent to Google:</strong> the search words (usually a book&#x27;s title and author) and your key. Requests go directly from your device to Google; Book &amp; Quill has no server in between.</li>
-<li><strong>Covers from Google Books are not stored by Book &amp; Quill.</strong> The app keeps a link to Google&#x27;s image and loads it from Google when the cover is shown. Your device may cache it briefly, only as long as Google&#x27;s servers allow.</li>
-<li><strong>Covers you add yourself</strong> (photos, files, image links you paste) are resized and stored with the entry in your library.</li>
-</ul>
-<p>Google&#x27;s use of these requests is covered by the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and the <a href="https://developers.google.com/terms">Google APIs Terms of Service</a>.</p>
-<h2>Book lookup and import</h2>
-<p>When you use Find Book or search for a cover without a Google Books key, the title, author or ISBN you type or scan is sent directly from your device to <a href="https://openlibrary.org">Open Library</a>, a project of the Internet Archive, to look up the book. No key or account is involved. Covers found there are shown from Open Library and not saved by Book &amp; Quill.</p>
-<p>When you import a library, the CSV file you choose is read on your device and its books are added to a new list in your iCloud. The file itself isn&#x27;t kept or sent anywhere.</p>
-<h2>Museum art banners</h2>
-<p>Banner art comes from the public-domain collections of the <a href="https://www.artic.edu/open-access/public-api">Art Institute of Chicago</a> and <a href="https://metmuseum.github.io/">The Metropolitan Museum of Art</a>. When Book &amp; Quill picks art for a new list, or you search for a banner, your search words go directly from your device to those museums. No key or account is involved.</p>
-<p>A banner you choose is saved with the list, and its credit line (artist, title, museum) is shown on the banner. The museums&#x27; handling of requests is covered by their own privacy policies.</p>
-<h2>Apple Intelligence</h2>
-<p>On supported devices, Book &amp; Quill uses Apple&#x27;s on-device foundation model to help write cover searches, draft templates and similar tasks. These requests are processed on your device and are not sent to the developer or any third party. If Apple Intelligence is off or unavailable, those features are simply hidden.</p>
-<h2>Apple Music</h2>
-<p>You can give a list or an entry a reading soundtrack from Apple Music. Book &amp; Quill asks for access to Media &amp; Apple Music the first time, and you can turn it off at any time in Settings.</p>
-<p>With Apple Intelligence on, Book &amp; Quill can suggest a soundtrack for a book, from Apple Music and your own library. The names, artists and genres of your albums and playlists, together with the book&#x27;s title, author and type, are given to Apple&#x27;s on-device model to choose from. Your library never leaves your device. The model also suggests a few Apple Music searches (moods, styles or composers that suit the book), which Book &amp; Quill sends to Apple Music like any search you type.</p>
-<ul>
-<li>Searches and playback go directly between your device and Apple through MusicKit; Book &amp; Quill never sees your Apple Account or listening history.</li>
-<li>The soundtrack you choose (its name, artist and a link) is saved with the list or entry and syncs through your iCloud.</li>
-<li>Apple&#x27;s handling of Apple Music data is covered by <a href="https://www.apple.com/legal/privacy/">Apple&#x27;s Privacy Policy</a>.</li>
-</ul>
-<h2>Photos and camera</h2>
-<p>Book &amp; Quill asks to use the camera only when you choose to take a cover photo. When you pick from your photo library, the system picker gives Book &amp; Quill only the image you choose; the app never sees the rest of your library.</p>
-<h2>Children</h2>
-<p>Book &amp; Quill collects no personal information from anyone, including children under 13.</p>
-<h2>Changes to this policy</h2>
-<p>If this policy changes, the new version will be posted here with a new &quot;Last updated&quot; date. Book &amp; Quill will never start collecting personal data without saying so in the app first.</p>
-<h2>Contact and cover removal</h2>
-<p>Questions about this policy, or a request to remove content, go to <strong><a href="mailto:bryankuok@icloud.com">bryankuok@icloud.com</a></strong>.</p>
-<p>If you hold the rights to a book cover or artwork shown in Book &amp; Quill and want it removed, email the title and what you would like changed. Covers from Google Books are links to Google&#x27;s servers, so a removal there is also handled by <a href="https://support.google.com/legal/answer/3110420">Google&#x27;s content removal process</a>.</p>
-<footer>&copy; 2026 Book &amp; Quill</footer>
+  <nav class="wrap contents" aria-label="What goes where">
+    <div>
+      <h2>What stays with you</h2>
+      <ul>
+        <li><a href="#library"><span class="what">Lists, notes and pictures</span> <span class="where">Your iCloud</span></a></li>
+        <li><a href="#library"><span class="what">Settings</span> <span class="where">Your iCloud</span></a></li>
+        <li><a href="#google"><span class="what">Google Books key</span> <span class="where">Your Keychain</span></a></li>
+        <li><a href="#intelligence"><span class="what">Column suggestions</span> <span class="where">Your device</span></a></li>
+        <li><a href="#files"><span class="what">Files you import</span> <span class="where">Your device</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>What leaves your device</h2>
+      <ul>
+        <li><a href="#books"><span class="what">Titles, authors, ISBNs</span> <span class="where">Open Library</span></a></li>
+        <li><a href="#google"><span class="what">The same, with your key</span> <span class="where">Google</span></a></li>
+        <li><a href="#art"><span class="what">A new list’s name</span> <span class="where">Two museums</span></a></li>
+        <li><a href="#music"><span class="what">Music searches</span> <span class="where">Apple Music</span></a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="wrap policy">
+    <section id="library">
+      <h2>Your library</h2>
+      <div>
+        <p>Your lists, entries, notes, pictures, sketches and templates are stored on your device. If you use iCloud, they sync through a private database that belongs to your Apple Account. I can’t read it.</p>
+        <p>Some settings sync through your iCloud too, such as how a list is sorted and which music service you use.</p>
+        <p>Apple handles iCloud data under <a href="https://www.apple.com/legal/privacy/">its own privacy policy</a>.</p>
+      </div>
+    </section>
+
+    <section id="books">
+      <h2>Looking up books</h2>
+      <div>
+        <p>To find covers and book details, the app sends a title, an author or an ISBN to <a href="https://openlibrary.org">Open Library</a>, a project of the Internet Archive. This happens:</p>
+        <ul>
+          <li>when you name an entry, shortly after you stop typing</li>
+          <li>when you search for a book or a cover, or scan a barcode</li>
+          <li>when you ask for a list’s missing covers, or import a library</li>
+        </ul>
+        <p>You can turn off automatic covers in Settings, under Covers. A new entry’s title may still be looked up to offer the author and other details, if its list has an author column that is empty.</p>
+        <p>Your notes are never part of a lookup. Requests go straight from your device, and no account is involved.</p>
+        <p>Covers found online are saved as links. The picture loads from the site it came from, and your device may keep a temporary copy so it appears faster.</p>
+      </div>
+    </section>
+
+    <section id="google">
+      <h2>Google Books, if you add a key</h2>
+      <div>
+        <p>You can add your own Google Books API key to search Google as well. Until you do, the app doesn’t contact Google.</p>
+        <p>With a key, the title, author or ISBN goes from your device to Google along with the key. Open Library is still used when Google has no answer, and to fill in covers for a whole list.</p>
+        <p>The key is kept in your iCloud Keychain, or only on that device if iCloud Keychain isn’t available. You can remove it in Settings, under Covers.</p>
+        <p>Google handles these requests under the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+      </div>
+    </section>
+
+    <section id="art">
+      <h2>Banner art</h2>
+      <div>
+        <p>When you create a list, the app searches two museums for a picture to put at the top: the <a href="https://www.artic.edu">Art Institute of Chicago</a> and <a href="https://www.metmuseum.org">The Metropolitan Museum of Art</a>. It searches for the list’s name, so that name is sent to them. If you look for a banner yourself, your search words are sent too.</p>
+        <p>The picture is saved with your list, along with its credit.</p>
+      </div>
+    </section>
+
+    <section id="intelligence">
+      <h2>Apple Intelligence</h2>
+      <div>
+        <p>On devices that support it, Apple’s on-device model suggests columns and note sections from your description, and tidies a title before its cover is looked up. The model runs on your device. A tidied title is then sent like any other lookup.</p>
+        <p>Image Playground, which you can use to add a picture to a note, is Apple’s own feature. If you open it with text selected, that text is its starting idea. Apple’s terms cover what happens there, and if you choose a style from another company, such as ChatGPT, that company’s terms apply too.</p>
+      </div>
+    </section>
+
+    <section id="music">
+      <h2>Music</h2>
+      <div>
+        <p>If you link Apple Music, the app asks for your permission first. Searches and playback go between your device and Apple. The app shows your playlists so you can pick one, and doesn’t send them anywhere else.</p>
+        <p>The soundtrack you choose is saved with the list or entry: its name, its artist and a link.</p>
+        <p>If you link another service, such as Spotify, the app only opens it. Nothing about your books is passed on.</p>
+      </div>
+    </section>
+
+    <section id="files">
+      <h2>Camera, photos and files</h2>
+      <div>
+        <p>The camera is used only when you take a photo, scan a document or scan a barcode. When you choose from your photo library, the app gets the pictures you pick and can’t see the rest.</p>
+        <p>If you paste a link to a cover picture, it’s downloaded from that website and saved with the entry.</p>
+        <p>A library file you import is read on your device and isn’t uploaded. The books in it may then be looked up for covers, as described above. A list you export goes only where you save or share it.</p>
+      </div>
+    </section>
+
+    <section id="receive">
+      <h2>What other people can see</h2>
+      <div>
+        <p>Like any website, the services above can see your IP address when your device contacts them. They handle it under their own privacy policies.</p>
+        <p>I see very little. If you’ve chosen to share analytics with app developers in your device’s settings, Apple may show me crash reports and usage figures that don’t identify you. If you test the app through TestFlight, Apple also shares your test feedback and crash reports with me. If you email me, I’ll have your address and message, and I’ll use them only to reply.</p>
+        <p>I don’t sell or share any of it.</p>
+      </div>
+    </section>
+
+    <section id="delete">
+      <h2>Deleting your data</h2>
+      <div>
+        <p>Deleting a list or an entry removes it from all your synced devices. Deleting the app removes the copy on that device only. To remove the iCloud copy as well, delete Book &amp; Quill’s data in your device’s iCloud storage settings.</p>
+        <p>If you added a Google Books key, remove it in the app’s settings before you delete the app, because your Keychain keeps it.</p>
+      </div>
+    </section>
+
+    <section id="children">
+      <h2>Children</h2>
+      <div>
+        <p>The app works the same way for everyone. It doesn’t ask for personal information from anyone, including children under 13.</p>
+      </div>
+    </section>
+
+    <section id="changes">
+      <h2>Changes</h2>
+      <div>
+        <p>If this policy changes, the new version will be here with a new date. The app won’t start collecting personal data without telling you in the app first.</p>
+        <p>Last updated <time datetime="2026-12-10">December 10, 2026</time>.</p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <div>
+        <p>Book &amp; Quill is made by Bryan Kuok. For questions about privacy or help with the app, email <a href="mailto:bryankuok@icloud.com">bryankuok@icloud.com</a>.</p>
+        <p>If you hold the rights to a cover or artwork shown in the app and want it removed, email me its title and what you’d like changed. Covers from Google Books come from Google’s servers, so you may also need <a href="https://support.google.com/legal/answer/3110420">Google’s removal process</a>.</p>
+      </div>
+    </section>
+  </div>
 </main>
+
+<footer>
+  <div class="wrap">
+    <p>This page sets no cookies and runs no scripts. It’s hosted on GitHub Pages, which <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">logs visitors’ IP addresses</a> for security.</p>
+  </div>
+</footer>
 </body>
 </html>
