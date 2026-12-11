@@ -137,7 +137,7 @@ footer p { margin: 0; max-width: 38rem; }
       <ul>
         <li><a href="#books"><span class="what">Titles, authors, ISBNs</span> <span class="where">Open Library</span></a></li>
         <li><a href="#google"><span class="what">The same, with your key</span> <span class="where">Google</span></a></li>
-        <li><a href="#art"><span class="what">A new list’s name</span> <span class="where">Two museums</span></a></li>
+        <li><a href="#art"><span class="what">Banner searches</span> <span class="where">Two museums</span></a></li>
         <li><a href="#music"><span class="what">Music searches</span> <span class="where">Apple Music</span></a></li>
       </ul>
     </div>
@@ -147,108 +147,81 @@ footer p { margin: 0; max-width: 38rem; }
     <section id="library">
       <h2>Your library</h2>
       <div>
-        <p>Your lists, entries, notes, pictures, sketches and templates are stored on your device. If you use iCloud, they sync through a private database that belongs to your Apple Account. I can’t read it.</p>
-        <p>Some settings sync through your iCloud too, such as how a list is sorted and which music service you use.</p>
+        <p>Your lists, notes, pictures and templates are stored on your device and, if you use iCloud, in your private iCloud database. I can’t read it. Some settings sync through iCloud too.</p>
         <p>Apple handles iCloud data under <a href="https://www.apple.com/legal/privacy/">its own privacy policy</a>.</p>
       </div>
     </section>
-
     <section id="books">
       <h2>Looking up books</h2>
       <div>
-        <p>To find covers and book details, the app sends a title, an author or an ISBN to <a href="https://openlibrary.org">Open Library</a>, a project of the Internet Archive. This happens:</p>
-        <ul>
-          <li>when you name an entry, shortly after you stop typing</li>
-          <li>when you search for a book or a cover, or scan a barcode</li>
-          <li>when you ask for a list’s missing covers, or import a library</li>
-        </ul>
-        <p>You can turn off automatic covers in Settings, under Covers. A new entry’s title may still be looked up to offer the author and other details, if its list has an author column that is empty.</p>
-        <p>Your notes are never part of a lookup. Requests go straight from your device, and no account is involved.</p>
-        <p>Covers found online are saved as links. The picture loads from the site it came from, and your device may keep a temporary copy so it appears faster.</p>
+        <p>To find covers, book details and author suggestions, the app sends a book’s title, author or ISBN to <a href="https://openlibrary.org">Open Library</a>. Your notes are never sent.</p>
+        <p>You can turn off automatic covers in Settings, under Covers.</p>
       </div>
     </section>
-
     <section id="google">
       <h2>Google Books, if you add a key</h2>
       <div>
-        <p>You can add your own Google Books API key to search Google as well. Until you do, the app doesn’t contact Google.</p>
-        <p>With a key, the title, author or ISBN goes from your device to Google along with the key. Open Library is still used when Google has no answer, and to fill in covers for a whole list.</p>
-        <p>The key is kept in your iCloud Keychain, or only on that device if iCloud Keychain isn’t available. You can remove it in Settings, under Covers.</p>
-        <p>Google handles these requests under the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+        <p>If you add your own Google Books key, lookups also go to Google, with your key. Without one, the app doesn’t contact Google.</p>
+        <p>The key is kept in your Keychain, and you can remove it in Settings, under Covers. Google handles these requests under the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
       </div>
     </section>
-
     <section id="art">
       <h2>Banner art</h2>
       <div>
-        <p>When you create a list, the app searches two museums for a picture to put at the top: the <a href="https://www.artic.edu">Art Institute of Chicago</a> and <a href="https://www.metmuseum.org">The Metropolitan Museum of Art</a>. It searches for the list’s name, so that name is sent to them. If you look for a banner yourself, your search words are sent too.</p>
-        <p>The picture is saved with your list, along with its credit.</p>
+        <p>To find a picture for a new list, the app sends the list’s name, or your banner search, to the <a href="https://www.artic.edu">Art Institute of Chicago</a> and <a href="https://www.metmuseum.org">The Metropolitan Museum of Art</a>.</p>
       </div>
     </section>
-
     <section id="intelligence">
       <h2>Apple Intelligence</h2>
       <div>
-        <p>On devices that support it, Apple’s on-device model suggests columns and note sections from your description, and tidies a title before its cover is looked up. The model runs on your device. A tidied title is then sent like any other lookup.</p>
-        <p>Image Playground, which you can use to add a picture to a note, is Apple’s own feature. If you open it with text selected, that text is its starting idea. Apple’s terms cover what happens there, and if you choose a style from another company, such as ChatGPT, that company’s terms apply too.</p>
+        <p>Suggested columns and note sections come from Apple’s on-device model. Nothing is sent for them.</p>
+        <p>Image Playground is Apple’s own feature, covered by Apple’s terms, and by another company’s if you choose its style.</p>
       </div>
     </section>
-
     <section id="music">
       <h2>Music</h2>
       <div>
-        <p>If you link Apple Music, the app asks for your permission first. Searches and playback go between your device and Apple. The app shows your playlists so you can pick one, and doesn’t send them anywhere else.</p>
-        <p>The soundtrack you choose is saved with the list or entry: its name, its artist and a link.</p>
-        <p>If you link another service, such as Spotify, the app only opens it. Nothing about your books is passed on.</p>
+        <p>If you link Apple Music, searches and playback go between your device and Apple. A soundtrack you choose is saved with your list as its name, artist and link.</p>
+        <p>Other services, such as Spotify, are only opened. Nothing about your books is passed on.</p>
       </div>
     </section>
-
     <section id="files">
       <h2>Camera, photos and files</h2>
       <div>
-        <p>The camera is used only when you take a photo, scan a document or scan a barcode. When you choose from your photo library, the app gets the pictures you pick and can’t see the rest.</p>
-        <p>If you paste a link to a cover picture, it’s downloaded from that website and saved with the entry.</p>
-        <p>A library file you import is read on your device and isn’t uploaded. The books in it may then be looked up for covers, as described above. A list you export goes only where you save or share it.</p>
+        <p>The camera and your photos are used only for what you choose to take or pick.</p>
+        <p>Files you import are read on your device. Lists you export go only where you send them.</p>
       </div>
     </section>
-
     <section id="receive">
-      <h2>What other people can see</h2>
+      <h2>What others can see</h2>
       <div>
-        <p>Like any website, the services above can see your IP address when your device contacts them. They handle it under their own privacy policies.</p>
-        <p>I see very little. If you’ve chosen to share analytics with app developers in your device’s settings, Apple may show me crash reports and usage figures that don’t identify you. If you test the app through TestFlight, Apple also shares your test feedback and crash reports with me. If you email me, I’ll have your address and message, and I’ll use them only to reply.</p>
-        <p>I don’t sell or share any of it.</p>
+        <p>The services above can see your IP address when your device contacts them.</p>
+        <p>I see only what Apple shares with developers: anonymous crash reports and usage figures if you’ve chosen to share analytics, and your feedback if you test through TestFlight. If you email me, I use your address only to reply. I don’t sell or share any of it.</p>
       </div>
     </section>
-
     <section id="delete">
       <h2>Deleting your data</h2>
       <div>
-        <p>Deleting a list or an entry removes it from all your synced devices. Deleting the app removes the copy on that device only. To remove the iCloud copy as well, delete Book &amp; Quill’s data in your device’s iCloud storage settings.</p>
-        <p>If you added a Google Books key, remove it in the app’s settings before you delete the app, because your Keychain keeps it.</p>
+        <p>Deleting a list or an entry removes it from all your devices. To remove everything, delete the app and Book &amp; Quill’s data in your iCloud storage settings. A Google Books key stays in your Keychain until you remove it in Settings.</p>
       </div>
     </section>
-
     <section id="children">
       <h2>Children</h2>
       <div>
-        <p>The app works the same way for everyone. It doesn’t ask for personal information from anyone, including children under 13.</p>
+        <p>The app doesn’t ask anyone for personal information, including children under 13.</p>
       </div>
     </section>
-
     <section id="changes">
       <h2>Changes</h2>
       <div>
-        <p>If this policy changes, the new version will be here with a new date. The app won’t start collecting personal data without telling you in the app first.</p>
-        <p>Last updated <time datetime="2026-12-10">December 10, 2026</time>.</p>
+        <p>If this policy changes, the new version will be here with a new date. The app won’t start collecting personal data without telling you first.</p>
+        <p>Last updated <time datetime="2026-12-11">December 11, 2026</time>.</p>
       </div>
     </section>
-
     <section id="contact">
       <h2>Contact</h2>
       <div>
-        <p>Book &amp; Quill is made by Bryan Kuok. For questions about privacy or help with the app, email <a href="mailto:bryankuok@icloud.com">bryankuok@icloud.com</a>.</p>
-        <p>If you hold the rights to a cover or artwork shown in the app and want it removed, email me its title and what you’d like changed. Covers from Google Books come from Google’s servers, so you may also need <a href="https://support.google.com/legal/answer/3110420">Google’s removal process</a>.</p>
+        <p>Book &amp; Quill is made by Bryan Kuok. For questions, or to ask for a cover or artwork to be removed, email <a href="mailto:bryankuok@icloud.com">bryankuok@icloud.com</a>.</p>
       </div>
     </section>
   </div>
@@ -256,7 +229,7 @@ footer p { margin: 0; max-width: 38rem; }
 
 <footer>
   <div class="wrap">
-    <p>This page sets no cookies and runs no scripts. It’s hosted on GitHub Pages, which <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">logs visitors’ IP addresses</a> for security.</p>
+    <p>This page sets no cookies and runs no scripts. GitHub Pages, which hosts it, <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">logs visitors’ IP addresses</a>.</p>
   </div>
 </footer>
 </body>
